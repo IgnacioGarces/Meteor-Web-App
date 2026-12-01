@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Meteor-Web-App",
   "resources": {
-    "hash": "sha256-+U/NLT/FTNdJlhZxg0caPGykcz7HfPXf0kGWWFPJ+qY=",
+    "hash": "sha256-JpYAsvISHVO16MbtUL3fjlUJkf9fSuJEE3J1ZXTT9ho=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -59,7 +59,7 @@
       "System.Text.RegularExpressions.wasm": "sha256-g6eagxGBc/tF7V0O2K8kiULqAGf5/oZE8OJmBeLlBoE=",
       "System.wasm": "sha256-IIKRw/1Tj73qX1r/QyNSmPtCAiRQDinpf+bYsDaO2jc=",
       "System.Private.CoreLib.wasm": "sha256-Y5zADeyk9yzwvDpE4nb1Nt1AweTlhBfe6bGhEdf3LxQ=",
-      "Meteor-Web-App.wasm": "sha256-CHb5Ia3w5RdQlnkk+5awF+LO9kKLxG+VMshT/Cwppz8="
+      "Meteor-Web-App.wasm": "sha256-oHnI6jPI6mAq4clk6hDU28Ahjloq1On9khfW1bPUs1o="
     }
   },
   "cacheBootResources": true,
