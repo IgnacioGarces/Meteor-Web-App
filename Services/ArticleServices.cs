@@ -121,6 +121,40 @@ new ArticleModel
     SectionTitles = new[] { "Gameplay & Systems", "Multi-platform Delivery" },
     Content = new[] { "<p>Descripción detallada de sistemas...</p>", "<p>Detalles de publicación...</p>" },
     StoreUrl = "/#contacto" 
+},
+
+new ArticleModel
+{
+    Id = 104,
+    Slug = "illustration",
+    IsService = true,
+    Date = DateTime.Now,
+    Title = "2D Art & Concept",
+    Description = "From initial sketches to polished final illustrations, we craft distinctive visual identities, memorable characters, and immersive worlds for games and editorial media.",
+    FirstImageUrl = "/imgs/Services/2D/2d-banner.jpeg",
+    FirstSubtitle = "Visual Storytelling",
+    SecondDescription = "Every great world starts on the canvas. Our 2D art pipeline adapts to the tone and target audience of each project—whether dark high-fantasy card games or colorful educational adventures.",
+    ImageUrl = new[] 
+    { 
+        "/imgs/Services/2D/2d-1.png", 
+        "/imgs/Services/2D/2d-2.png", 
+        "/imgs/Services/2D/2d-3.png",
+        "/imgs/Services/2D/2d-4.png", 
+        "/imgs/Services/2D/2d-5.png", 
+    },
+    SectionTitles = new[] 
+    { 
+        "Character Design & Concept Art", 
+        "Environments, UI & Game Assets", 
+        "Editorial & Educational Illustration" 
+    },
+    Content = new[] 
+    { 
+        "<p>We explore silhouettes, expressions, and color palettes to bring charismatic protagonists, creatures, and heroes to life with clear personality and strong visual readability.</p>", 
+        "<p>Detailed backgrounds, custom textures, and cohesive user interfaces designed to elevate gameplay immersion and guide the player's eye naturally.</p>",
+        "<p>Richly illustrated worlds and narrative layouts tailored for books and learning experiences, combining clarity, warmth, and engaging visual progression.</p>"
+    },
+    StoreUrl = "/#contacto"
 }
 
     };

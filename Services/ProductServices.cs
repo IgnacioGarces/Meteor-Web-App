@@ -60,7 +60,7 @@ public class ProductService
                 "/imgs/Products/MateAventuras/preview_2.png",
                 "/imgs/Products/MateAventuras/preview_3.png"
             }
-        },
+        },/*
         new ProductModel
         {
             Id = 4,
@@ -94,7 +94,7 @@ public class ProductService
                 "/imgs/Products/Neighbors/preview_3.png"
 
             }
-        },
+        },*/
         
     };
 
