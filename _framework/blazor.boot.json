@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Meteor-Web-App",
   "resources": {
-    "hash": "sha256-zuzRRSrTOF8opRmQiPVp2v64rqg5HK7kSALOYHd8EnA=",
+    "hash": "sha256-7uqJDMRU+p990EXD7ALjvNyMonLpp8JpkcAnmphE1OA=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -53,13 +53,13 @@
       "System.Private.Uri.wasm": "sha256-JpgIu+78t90BAk11T+gwUbVjtL79CFCtB3X+WzOQfOE=",
       "System.Runtime.InteropServices.JavaScript.wasm": "sha256-GqnN6InCvM+EA3NCVUrbNzMg7sbGycMGYfG+VC0/AGU=",
       "System.Runtime.Serialization.Primitives.wasm": "sha256-F/zu2AHvWrtGBdbhOByMKgwfMeK0wv/9SOUD/UPE3qs=",
-      "System.Runtime.wasm": "sha256-Zd293wWd2ARLUb3D6zoThvZDReoUT3X2sH+TtEckU10=",
+      "System.Runtime.wasm": "sha256-aQnQw5JS97ycKAI1dYCk0Zrty7xSRxm6yfCLvo79KWI=",
       "System.Text.Encodings.Web.wasm": "sha256-BkeNBw81eNHQHcGueMf6pdTYCnnN56nAtaGNTd42Hn0=",
       "System.Text.Json.wasm": "sha256-BR/LOJf/AcQbTvgVq7JGhEejzc7OVuwXGvsXMNKR28Q=",
       "System.Text.RegularExpressions.wasm": "sha256-g6eagxGBc/tF7V0O2K8kiULqAGf5/oZE8OJmBeLlBoE=",
       "System.wasm": "sha256-IIKRw/1Tj73qX1r/QyNSmPtCAiRQDinpf+bYsDaO2jc=",
       "System.Private.CoreLib.wasm": "sha256-Y5zADeyk9yzwvDpE4nb1Nt1AweTlhBfe6bGhEdf3LxQ=",
-      "Meteor-Web-App.wasm": "sha256-mpXcSJFepGxeR+r+oSllgtktJm3Y3j4DyBZcZ6Jdg0Y="
+      "Meteor-Web-App.wasm": "sha256-A9bUlSfuWFMDeAown691160oL3uvq+Vi2diiJo+hlGg="
     }
   },
   "cacheBootResources": true,
