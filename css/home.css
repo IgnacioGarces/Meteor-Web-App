@@ -206,7 +206,7 @@
 }
 
 /* =========================================
-   2. FILA DE LOGOS DE PROYECTOS
+2. LOGOS DE PROYECTOS (GRILLA FLOTANTE)
 ========================================= */
 .mc-projects-strip {
     padding: 60px 0 30px 0;
@@ -216,22 +216,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    text-decoration: none;
     transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .mc-project-logo-img {
-    max-height: 115px;
+    max-height: 150px;
     width: auto;
-    max-width: 240px;
+    max-width: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65));
     transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .mc-project-logo-link:hover .mc-project-logo-img {
-    transform: translateY(-6px) scale(1.06);
-    filter: drop-shadow(0 10px 22px var(--mc-accent-glow));
+    transform: translateY(-6px) scale(1.07);
+    filter: drop-shadow(0 12px 26px var(--mc-accent-glow));
 }
 
 /* =========================================
