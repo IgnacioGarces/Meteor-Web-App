@@ -53,9 +53,47 @@ public class ArticleService
             
         },
 
+
+    new ArticleModel
+{
+    Id = 101,
+    Slug = "gamedev",
+    IsService = true,
+    Date = DateTime.Now,
+    Title = "Game Development",
+    Description = "We build engaging interactive experiences from prototyping to final release...",
+    FirstImageUrl = "/imgs/Services/Gamedev/gamedev-banner.jpeg",
+    FirstSubtitle = "Our Workflow",
+    SecondDescription = "From core gameplay loops to optimization and publishing...",
+    ImageUrl = new[] { "/imgs/Services/Gamedev/gamedev-1.png", "/imgs/Services/Gamedev/gamedev-2.png" },
+    SectionTitles = new[] { "Gameplay & Systems", "Multi-platform Delivery" },
+    Content = new[] { "<p>Descripción detallada de sistemas...</p>", "<p>Detalles de publicación...</p>" },
+    StoreUrl = "/#contacto" 
+},
+
+new ArticleModel
+{
+    Id = 102,
+    Slug = "3d-modeling",
+    IsService = true,
+    Date = DateTime.Now,
+    Title = "3D Modeling & VFXs",
+    Description = "We build engaging interactive experiences from prototyping to final release...",
+    FirstImageUrl = "/imgs/Services/3D/3d-banner.jpeg",
+    FirstSubtitle = "Our Workflow",
+    SecondDescription = "From core gameplay loops to optimization and publishing...",
+    ImageUrl = new[] { "/imgs/Services/3D/3d-1.png", "/imgs/Services/3D/3d-2.png", "/imgs/Services/3D/3d-3.png" },
+    SectionTitles = new[] { "Gameplay & Systems", "Multi-platform Delivery" },
+    Content = new[] { "<p>Descripción detallada de sistemas...</p>", "<p>Detalles de publicación...</p>" },
+    StoreUrl = "/#contacto" 
+}
+
     };
 
     public ArticleModel? GetById(int id) => _articles.FirstOrDefault(p => p.Id == id);
 
     public IEnumerable<ArticleModel> GetAll() => _articles;
+
+    public ArticleModel? GetBySlug(string slug) => 
+    _articles.FirstOrDefault(p => string.Equals(p.Slug, slug, StringComparison.OrdinalIgnoreCase));
 }
