@@ -54,7 +54,7 @@ public class ArticleService
         },
 
 
-        new ArticleModel
+    new ArticleModel
 {
     Id = 101,
     Slug = "gamedev",
@@ -62,10 +62,27 @@ public class ArticleService
     Date = DateTime.Now,
     Title = "Game Development",
     Description = "We build engaging interactive experiences from prototyping to final release...",
-    FirstImageUrl = "/imgs/Services/gamedev-banner.png",
+    FirstImageUrl = "/imgs/Services/Gamedev/gamedev-banner.jpeg",
     FirstSubtitle = "Our Workflow",
     SecondDescription = "From core gameplay loops to optimization and publishing...",
-    ImageUrl = new[] { "/imgs/Services/gamedev-1.png", "/imgs/Services/gamedev-2.png" },
+    ImageUrl = new[] { "/imgs/Services/Gamedev/gamedev-1.png", "/imgs/Services/Gamedev/gamedev-2.png" },
+    SectionTitles = new[] { "Gameplay & Systems", "Multi-platform Delivery" },
+    Content = new[] { "<p>Descripción detallada de sistemas...</p>", "<p>Detalles de publicación...</p>" },
+    StoreUrl = "/#contacto" 
+},
+
+new ArticleModel
+{
+    Id = 102,
+    Slug = "3d-modeling",
+    IsService = true,
+    Date = DateTime.Now,
+    Title = "3D Modeling & VFXs",
+    Description = "We build engaging interactive experiences from prototyping to final release...",
+    FirstImageUrl = "/imgs/Services/3D/3d-banner.jpeg",
+    FirstSubtitle = "Our Workflow",
+    SecondDescription = "From core gameplay loops to optimization and publishing...",
+    ImageUrl = new[] { "/imgs/Services/3D/3d-1.png", "/imgs/Services/3D/3d-2.png", "/imgs/Services/3D/3d-3.png" },
     SectionTitles = new[] { "Gameplay & Systems", "Multi-platform Delivery" },
     Content = new[] { "<p>Descripción detallada de sistemas...</p>", "<p>Detalles de publicación...</p>" },
     StoreUrl = "/#contacto" 
