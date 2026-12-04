@@ -53,9 +53,30 @@ public class ArticleService
             
         },
 
+
+        new ArticleModel
+{
+    Id = 101,
+    Slug = "gamedev",
+    IsService = true,
+    Date = DateTime.Now,
+    Title = "Game Development",
+    Description = "We build engaging interactive experiences from prototyping to final release...",
+    FirstImageUrl = "/imgs/Services/gamedev-banner.png",
+    FirstSubtitle = "Our Workflow",
+    SecondDescription = "From core gameplay loops to optimization and publishing...",
+    ImageUrl = new[] { "/imgs/Services/gamedev-1.png", "/imgs/Services/gamedev-2.png" },
+    SectionTitles = new[] { "Gameplay & Systems", "Multi-platform Delivery" },
+    Content = new[] { "<p>Descripción detallada de sistemas...</p>", "<p>Detalles de publicación...</p>" },
+    StoreUrl = "/#contacto" 
+}
+
     };
 
     public ArticleModel? GetById(int id) => _articles.FirstOrDefault(p => p.Id == id);
 
     public IEnumerable<ArticleModel> GetAll() => _articles;
+
+    public ArticleModel? GetBySlug(string slug) => 
+    _articles.FirstOrDefault(p => string.Equals(p.Slug, slug, StringComparison.OrdinalIgnoreCase));
 }

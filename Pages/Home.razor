@@ -79,57 +79,48 @@
         
         <!-- 3. NUESTROS SERVICIOS (NUEVO) -->
         <section id="servicios" class="mc-section pb-4">
-            <h2 class="mc-section-title">SERVICES WE PROVIDE</h2>
-            <div class="mc-title-accent mb-5"></div>
+    <h2 class="mc-section-title">SERVICES WE PROVIDE</h2>
+    <div class="mc-title-accent mb-5"></div>
 
-            <div class="row g-4">
-                <!-- Servicio 1: Game Dev -->
-                <div class="col-12 col-md-6">
-                    <a href="/servicios/gamedev" class="mc-service-btn">
-                        <span class="mc-service-label">Game Development</span>
-                        <!-- Ícono Joystick SVG -->
-                        <svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h.01M18 11h.01M7 10h2m-1-1v2m-3.5 6.5a3.5 3.5 0 01-3.4-4.3l1.1-4.5A4 4 0 016.1 6h11.8a4 4 0 013.9 3.2l1.1 4.5a3.5 3.5 0 01-3.4 4.3c-1.4 0-2.6-.8-3.2-2l-.6-1.2a1.5 1.5 0 00-1.3-.8h-4.8a1.5 1.5 0 00-1.3.8l-.6 1.2c-.6 1.2-1.8 2-3.2 2z" />
-                        </svg>
-                    </a>
-                </div>
+    <div class="row g-4">
+        @foreach (var service in servicios)
+        {
+            <div class="col-12 col-md-6">
+                <div class="mc-flip-card @(service.IsFlipped ? "is-flipped" : "")" 
+                     @onclick="() => ToggleServiceCard(service)">
+                    <div class="mc-flip-card-inner">
+                        
+                        <!-- CARA FRONTAL (Igual a tu diseño actual) -->
+                        <div class="mc-flip-card-front">
+                            <span class="mc-service-label">@service.Title</span>
+                            @RenderServiceIcon(service.Slug)
+                        </div>
 
-                <!-- Servicio 2: Animación / Video -->
-                <div class="col-12 col-md-6">
-                    <a href="/servicios/animation" class="mc-service-btn">
-                        <span class="mc-service-label">2D & 3D Animation</span>
-                        <!-- Ícono Claqueta SVG -->
-                        <svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l16-4 1.5 5.5L4.5 13.5 3 8zm1.5 5.5H20v6.5a2 2 0 01-2 2H6.5a2 2 0 01-2-2v-6.5zm6 2v3l3-1.5-3-1.5z" />
-                        </svg>
-                    </a>
-                </div>
+                        <!-- CARA TRASERA (Diseño diagonal de la imagen) -->
+                        <div class="mc-flip-card-back">
+                            <div class="mc-back-diagonal-bg"></div>
+                            
+                            <div class="mc-back-content">
+                                <p class="mc-back-desc">@service.ShortDescription</p>
+                                <!-- stopPropagation evita que el click en el botón vuelva a girar la tarjeta antes de navegar -->
+                                <a href="/servicios/@service.Slug" 
+                                   class="mc-btn-service-more" 
+                                   @onclick:stopPropagation="true">
+                                    Learn more <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
 
-                <!-- Servicio 3: Modelado 3D -->
-                <div class="col-12 col-md-6">
-                    <a href="/servicios/3d-modeling" class="mc-service-btn">
-                        <span class="mc-service-label">3D Modeling & VFX</span>
-                        <!-- Ícono Esfera 3D SVG -->
-                        <svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="12" cy="12" r="9" />
-                            <path stroke-linecap="round" d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9" />
-                            <text x="6.5" y="14.5" font-size="6" fill="currentColor" stroke="none" font-weight="bold">3D</text>
-                        </svg>
-                    </a>
-                </div>
+                            <div class="mc-back-icon-wrap">
+                                @RenderServiceIcon(service.Slug)
+                            </div>
+                        </div>
 
-                <!-- Servicio 4: Arte 2D / Ilustración -->
-                <div class="col-12 col-md-6">
-                    <a href="/servicios/illustration" class="mc-service-btn">
-                        <span class="mc-service-label">2D Art & Concept</span>
-                        <!-- Ícono Pincel SVG -->
-                        <svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 00-2.82 0L8 7l9 9 1.59-1.59a2 2 0 000-2.82L17 10l4.37-4.37a2.12 2.12 0 10-3-3zM9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
-                        </svg>
-                    </a>
+                    </div>
                 </div>
             </div>
-        </section>
+        }
+    </div>
+</section>
 
         <!-- ABOUT / NOSOTROS (Tu código original intacto) -->
         <section id="about" class="mc-section">
@@ -372,4 +363,63 @@
             StateHasChanged();
         }
     }
+
+
+    private List<ServiceItem> servicios = new()
+{
+    new ServiceItem 
+    { 
+        Slug = "gamedev", 
+        Title = "Game Development", 
+        ShortDescription = "Full-cycle game production, mechanics engineering, and cross-platform implementation using Unity.",
+        ArticleId = 101 
+    },
+    new ServiceItem 
+    { 
+        Slug = "animation", 
+        Title = "2D & 3D Animation", 
+        ShortDescription = "Expressive character animation, cinematics, and motion graphics tailored to bring worlds to life.",
+        ArticleId = 102 
+    },
+    new ServiceItem 
+    { 
+        Slug = "3d-modeling", 
+        Title = "3D Modeling & VFX", 
+        ShortDescription = "High-quality assets, environments, rigging, and real-time visual effects optimized for games and media.",
+        ArticleId = 103 
+    },
+    new ServiceItem 
+    { 
+        Slug = "illustration", 
+        Title = "2D Art & Concept", 
+        ShortDescription = "Worldbuilding, character sheets, UI design, and editorial illustration with a distinctive artistic identity.",
+        ArticleId = 104 
+    }
+};
+
+private void ToggleServiceCard(ServiceItem item)
+{
+    // Opcional: si quieres que al abrir una se cierren las demás, descomenta las siguientes líneas:
+    // foreach (var s in servicios.Where(x => x != item)) s.IsFlipped = false;
+    
+    item.IsFlipped = !item.IsFlipped;
+}
+
+private RenderFragment RenderServiceIcon(string slug) => slug switch
+{
+    "gamedev" => @<svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h.01M18 11h.01M7 10h2m-1-1v2m-3.5 6.5a3.5 3.5 0 01-3.4-4.3l1.1-4.5A4 4 0 016.1 6h11.8a4 4 0 013.9 3.2l1.1 4.5a3.5 3.5 0 01-3.4 4.3c-1.4 0-2.6-.8-3.2-2l-.6-1.2a1.5 1.5 0 00-1.3-.8h-4.8a1.5 1.5 0 00-1.3.8l-.6 1.2c-.6 1.2-1.8 2-3.2 2z" />
+    </svg>,
+    "animation" => @<svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l16-4 1.5 5.5L4.5 13.5 3 8zm1.5 5.5H20v6.5a2 2 0 01-2 2H6.5a2 2 0 01-2-2v-6.5zm6 2v3l3-1.5-3-1.5z" />
+    </svg>,
+    "3d-modeling" => @<svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9" />
+        <path stroke-linecap="round" d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9" />
+        <text x="6.5" y="14.5" font-size="6" fill="currentColor" stroke="none" font-weight="bold">3D</text>
+    </svg>,
+    _ => @<svg class="mc-service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 00-2.82 0L8 7l9 9 1.59-1.59a2 2 0 000-2.82L17 10l4.37-4.37a2.12 2.12 0 10-3-3zM9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
+    </svg>
+};
 }
