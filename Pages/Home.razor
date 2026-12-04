@@ -43,37 +43,24 @@
         </div>
     </section>
 
-    <!-- 2. LOGOS DE PROYECTOS EN FILA (NUEVO) -->
-    <section id="proyectos-logos" class="mc-projects-strip">
-        <div class="container mc-container-mw">
-            <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
-                
-                @* OPCIÓN A: Dinámico desde tu ProductService (si cada producto tiene su logo/poster) *@
-                @if (productos != null && productos.Any())
+    <!-- 2. LOGOS DE PROYECTOS (GRILLA FLOTANTE ESCALABLE) -->
+<section id="proyectos-logos" class="mc-projects-strip">
+    <div class="container mc-container-mw">
+        @if (productos != null && productos.Any())
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-lg-5 justify-content-center align-items-center">
+                @foreach (ProductModel prod in productos)
                 {
-                    @foreach (ProductModel prod in productos)
-                    {
+                    <div class="col text-center">
                         <a href="/product/@prod.Id" class="mc-project-logo-link" title="@prod.Title">
                             <img src="@prod.Poster" alt="@prod.Title" class="mc-project-logo-img" />
                         </a>
-                    }
-                }
-                else
-                {
-                    @* OPCIÓN B: Estático (como en el diseño de la artista) *@
-                    <a href="/proyectos/infinite-football" class="mc-project-logo-link">
-                        <img src="/imgs/logos-proyectos/infinite-football.png" alt="Infinite Football" class="mc-project-logo-img" />
-                    </a>
-                    <a href="/proyectos/tribulation" class="mc-project-logo-link">
-                        <img src="/imgs/logos-proyectos/tribulation.png" alt="Tribulation of the Realms" class="mc-project-logo-img" />
-                    </a>
-                    <a href="/proyectos/mate-aventuras" class="mc-project-logo-link">
-                        <img src="/imgs/logos-proyectos/mate-aventuras.png" alt="Mate Aventuras" class="mc-project-logo-img" />
-                    </a>
+                    </div>
                 }
             </div>
-        </div>
-    </section>
+        }
+    </div>
+</section>
 
     <div class="container mc-container-mw">
         
