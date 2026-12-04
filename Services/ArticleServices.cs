@@ -74,6 +74,41 @@ public class ArticleService
 new ArticleModel
 {
     Id = 102,
+    Slug = "audio",
+    IsService = true,
+    Date = DateTime.Now,
+    Title = "Sound Design & Music",
+    Description = "Original soundtracks, adaptive game audio, and custom SFX crafted to immerse players in every moment.",
+    FirstImageUrl = "/imgs/Services/Audio/audio-banner.jpeg",
+    FirstSubtitle = "Audio Portfolio",
+    SecondDescription = "Listen to a selection of original compositions and interactive soundscapes created for our projects:",
+    
+    ImageUrl = Array.Empty<string>(), 
+    
+    AudioUrl = new[]
+    {
+        "/audio/MUS_game over.wav",
+        "/audio/15.mp3",
+        "/audio/3.mp3"
+    },
+    SectionTitles = new[] 
+    { 
+        "Infinite Football — Game Over Theme", 
+        "Jules From Earth — City Pop & Ambient Soundscape",
+        "Jules From Earth — Multi-Layered Arrangement"
+    },
+    Content = new[]
+{
+    "<p>Live string recordings layered with subtle sound effects, crafted into a seamless loop for a game over screen.</p>",
+    "<p>Spatialized environmental audio blended with warm analog textures and a City Pop-inspired arrangement.</p>",
+    "<p>Carefully balanced multi-layered instrumentation, combining driving rhythm and dynamic variety without sacrificing clarity.</p>"
+},
+    StoreUrl = "/#contacto"
+},
+
+new ArticleModel
+{
+    Id = 103,
     Slug = "3d-modeling",
     IsService = true,
     Date = DateTime.Now,

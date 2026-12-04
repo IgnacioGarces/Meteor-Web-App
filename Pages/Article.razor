@@ -59,36 +59,61 @@
                 </header>
 
                 @{
-                    int totalSections = article.ImageUrl?.Length ?? 0;
-                }
+    int totalSections = Math.Max(
+        article.ImageUrl?.Length ?? 0,
+        Math.Max(article.AudioUrl?.Length ?? 0, article.SectionTitles?.Length ?? 0)
+    );
+}
 
-                @if (totalSections > 0)
+@if (totalSections > 0)
+{
+    <div class="mc-article-sections">
+        @for (int i = 0; i < totalSections; i++)
+        {
+            <section class="mc-article-section">
+                
+                @* 1. Imagen de la sección (si existe) *@
+                @if (article.ImageUrl != null && i < article.ImageUrl.Length && !string.IsNullOrWhiteSpace(article.ImageUrl[i]))
                 {
-                    <div class="mc-article-sections">
-                        @for (int i = 0; i < totalSections; i++)
-                        {
-                            <section class="mc-article-section">
-                                <div class="mc-article-section-img-wrap">
-                                    <img src="@article.ImageUrl![i]"
-                                         class="img-fluid mc-article-img"
-                                         alt="Imagen de sección @(i + 1)" />
-                                </div>
-
-                                @if (article.SectionTitles != null && i < article.SectionTitles.Length && !string.IsNullOrWhiteSpace(article.SectionTitles[i]))
-                                {
-                                    <h3 class="mc-section-subtitle">@article.SectionTitles[i]</h3>
-                                }
-
-                                @if (article.Content != null && i < article.Content.Length && !string.IsNullOrWhiteSpace(article.Content[i]))
-                                {
-                                    <div class="mc-article-body">
-                                        @((MarkupString)article.Content[i])
-                                    </div>
-                                }
-                            </section>
-                        }
+                    <div class="mc-article-section-img-wrap">
+                        <img src="@article.ImageUrl[i]"
+                             class="img-fluid mc-article-img"
+                             alt="Imagen de sección @(i + 1)" />
                     </div>
                 }
+
+                @* 2. Reproductor de Audio (si existe) *@
+                @if (article.AudioUrl != null && i < article.AudioUrl.Length && !string.IsNullOrWhiteSpace(article.AudioUrl[i]))
+                {
+                    <div class="mc-audio-player-card">
+                        <div class="mc-audio-header">
+                            <i class="bi bi-soundwave mc-audio-icon"></i>
+                            <span class="mc-audio-track-label">TRACK 0@(i + 1)</span>
+                        </div>
+                        <audio controls preload="metadata" class="mc-audio-element">
+                            <source src="@article.AudioUrl[i]" type="audio/mpeg" />
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                }
+
+                @* 3. Título de la sección *@
+                @if (article.SectionTitles != null && i < article.SectionTitles.Length && !string.IsNullOrWhiteSpace(article.SectionTitles[i]))
+                {
+                    <h3 class="mc-section-subtitle">@article.SectionTitles[i]</h3>
+                }
+
+                @* 4. Contenido descriptivo *@
+                @if (article.Content != null && i < article.Content.Length && !string.IsNullOrWhiteSpace(article.Content[i]))
+                {
+                    <div class="mc-article-body">
+                        @((MarkupString)article.Content[i])
+                    </div>
+                }
+            </section>
+        }
+    </div>
+}
 
                 @* Footer adaptado: si es servicio manda a contacto, si es producto a tienda *@
                 <footer class="mc-article-footer">

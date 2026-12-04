@@ -89,3 +89,13 @@ window.openFullscreen = () => {
         elem.mozRequestFullScreen(); // Firefox
     }
 };
+
+document.addEventListener('play', function (e) {
+    if (e.target.tagName === 'AUDIO') {
+        document.querySelectorAll('audio').forEach(audio => {
+            if (audio !== e.target) {
+                audio.pause();
+            }
+        });
+    }
+}, true);

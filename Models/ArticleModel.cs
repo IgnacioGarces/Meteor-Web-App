@@ -11,6 +11,7 @@
     public string? Description { get; set; }
     public string? SecondDescription { get; set; }
     public string[] ImageUrl { get; set; } = Array.Empty<string>();
+    public string[] AudioUrl { get; set; } = Array.Empty<string>();
     public string[]? SectionTitles { get; set; }
     public string[] Content { get; set; } = Array.Empty<string>();
     public required string StoreUrl { get; set; }
